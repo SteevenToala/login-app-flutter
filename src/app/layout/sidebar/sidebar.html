@@ -1,0 +1,23 @@
+<aside class="sidebar">
+
+  <h2 class="logo">
+    Concesionario
+  </h2>
+
+  <nav>
+
+    @for (item of menu; track item.route) {
+
+      <a
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        class="menu-item"
+      >
+        {{item.label}}
+      </a>
+
+    }
+
+  </nav>
+
+</aside>
