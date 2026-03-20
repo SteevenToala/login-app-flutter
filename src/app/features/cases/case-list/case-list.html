@@ -1,7 +1,7 @@
 <section class="case-list">
   <div class="page-header">
-    <h2 class="section-title">Quejas y Reclamos</h2>
-    <a class="btn-new" routerLink="/cases/create">Nuevo Caso</a>
+    <h2>Quejas y Reclamos</h2>
+    <a routerLink="/cases/create">Nuevo Caso</a>
   </div>
   <div class="filters">
     <input 
@@ -17,7 +17,7 @@
       <option value="">Todos los estados</option>
       <option value="1">Registrado</option>
       <option value="2">Asignado</option>
-      <option value="3">En proceso</option>
+      <option value="3">En Proceso</option>
       <option value="4">Pendiente cliente</option>
       <option value="5">Resuelto</option>
       <option value="6">Cerrado</option>
@@ -36,7 +36,6 @@
   </div>
   <div class="panel">
     <table class="table">
-
       <thead>
         <tr>
           <th>Número</th>
@@ -47,30 +46,29 @@
           <th>Acción</th>
         </tr>
       </thead>
-
       <tbody>
-
         @for (c of filteredCases(); track c.id){
-          
           <tr>
-
             <td>{{c.caseNumber}}</td>
             <td>{{c.title}}</td>
             <td>{{getClientName(c.clientId)}}</td>
-            <td>{{getPriorityName(c.priorityId)}}</td>
-            <td>{{getStatusName(c.statusId)}}</td>
-            <td><a class="link-detail" [routerLink]="['/cases', c.id]">Ver detalle</a></td>
-
+            <td>
+              <span [class]="priorityClass(c.priorityId)">
+                {{priorityLabel(c.priorityId)}}
+              </span>
+            </td>
+            <td>
+              <app-badge [variant]="statusVariant(c.statusId)">
+                {{ statusLabel(c.statusId) }}
+              </app-badge>
+            </td>
+            <td>
+              <a [routerLink]="['/cases',c.id]">Ver Detalle</a>
+            </td>
           </tr>
-
         }
-
       </tbody>
-
     </table>
   </div>
 </section>
-
-
-
 

@@ -3,15 +3,23 @@ import { MockDbService } from '../../../core/services/mock-db.service';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { CASE_STATUSES, PRIORITIES } from '../../../core/data/catalogs.data';
+import { getPriorityClass, getPriorityLabel, getStatusLabel, getStatusVariant } from '../utils/case-ui.utils';
+import { Badge } from '../../../shared/ui/badge/badge';
 
 @Component({
   selector: 'app-case-list',
-  imports: [RouterLink,FormsModule],
+  imports: [RouterLink, FormsModule, Badge],
   templateUrl: './case-list.html',
   styleUrl: './case-list.css',
 })
 export class CaseList {
   db = inject(MockDbService);
+  statusLabel = getStatusLabel;
+  statusVariant = getStatusVariant;
+  priorityLabel = getPriorityLabel;
+  priorityClass = getPriorityClass;
+
+
   cases = this.db.cases;
   clients = this.db.clients;
 

@@ -1,8 +1,8 @@
 import { Routes } from '@angular/router';
 import { Login } from './features/auth/login/login';
-import { MainLayout } from './layout/main-layout/main-layout';
 import { CaseCreate } from './features/cases/case-create/case-create';
 import { CaseList } from './features/cases/case-list/case-list';
+import { MainLayout } from './layout/main-layout/main-layout';
 import { authGuard } from './core/guards/auth.guard';
 import { Dashboard } from './features/dashboard/dashboard/dashboard';
 import { CaseDetail } from './features/cases/case-detail/case-detail';
@@ -20,7 +20,7 @@ export const routes: Routes = [
         children: [
             {
                 path:'',
-                redirectTo: 'cases',
+                redirectTo: 'dashboard',
                 pathMatch: 'full'
             },
             {
@@ -34,9 +34,10 @@ export const routes: Routes = [
             {
                 path:'cases/create',
                 component: CaseCreate
-            },{
+            },
+            {
                 path:'cases/:id',
-                component: CaseDetail
+                component:CaseDetail
             }
         ]
     },
@@ -45,5 +46,4 @@ export const routes: Routes = [
         path: '**',
         redirectTo: ''
     }
-
 ];
