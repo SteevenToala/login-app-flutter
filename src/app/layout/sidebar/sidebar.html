@@ -1,8 +1,9 @@
 <aside class="sidebar">
 
-  <h2 class="logo">
-    Concesionario
-  </h2>
+  <div class="logo-wrap">
+    <h2 class="logo">Concesionario</h2>
+    <p class="logo-subtitle">Gestión integral de casos</p>
+  </div>
 
   <nav>
 
@@ -11,9 +12,11 @@
       <a
         [routerLink]="item.route"
         routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
         class="menu-item"
       >
-        {{item.label}}
+        <span class="menu-label">{{item.label}}</span>
+        <small class="menu-hint">{{item.hint}}</small>
       </a>
 
     }

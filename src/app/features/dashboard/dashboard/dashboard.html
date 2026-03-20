@@ -1,0 +1,59 @@
+<section class="dashboard">
+  <div class="page-header card">
+    <div>
+      <p class="kicker">Vista general</p>
+      <h2 class="section-title">Dashboard</h2>
+      <p class="subtitle">Monitorea el estado actual de quejas y reclamos.</p>
+    </div>
+    <a routerLink="/cases/create" class="btn-primary">Nuevo caso</a>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card card">
+      <span class="label">Total de casos</span>
+      <strong>{{ totalCases() }}</strong>
+    </div>
+
+    <div class="stat-card card">
+      <span class="label">Casos abiertos</span>
+      <strong>{{ openCases() }}</strong>
+    </div>
+
+    <div class="stat-card card">
+      <span class="label">Casos cerrados</span>
+      <strong>{{ closedCases() }}</strong>
+    </div>
+
+    <div class="stat-card card">
+      <span class="label">Alta prioridad</span>
+      <strong>{{ highPriorityCases() }}</strong>
+    </div>
+  </div>
+
+  <div class="panel card">
+    <h3>Casos recientes</h3>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Número</th>
+          <th>Título</th>
+          <th>Prioridad</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of recentCases(); track item.id) {
+          <tr>
+            <td>
+              <a [routerLink]="['/cases', item.id]">{{ item.caseNumber }}</a>
+            </td>
+            <td>{{ item.title }}</td>
+            <td>{{ getPriorityName(item.priorityId) }}</td>
+            <td>{{ getStatusName(item.statusId) }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

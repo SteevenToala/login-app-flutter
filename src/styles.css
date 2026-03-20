@@ -1,92 +1,86 @@
-/* Variables CSS */
 :root {
-  --primary: #6366f1;
-  --primary-dark: #4f46e5;
-  --primary-light: #818cf8;
-  --secondary: #8b5cf6;
-  --success: #10b981;
-  --danger: #ef4444;
-  --warning: #f59e0b;
-  --dark: #1e293b;
-  --dark-light: #334155;
-  --gray: #64748b;
-  --gray-light: #cbd5e1;
-  --gray-lighter: #f1f5f9;
+  --primary: #b91c1c;
+  --primary-dark: #991b1b;
+  --primary-light: #dc2626;
+  --primary-soft: #fee2e2;
+  --danger: #b91c1c;
+  --success: #15803d;
+  --warning: #b45309;
+  --dark: #111827;
+  --dark-soft: #374151;
+  --gray: #6b7280;
+  --gray-light: #d1d5db;
+  --gray-lighter: #f5f5f5;
   --white: #ffffff;
-  --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-  --radius: 8px;
-  --radius-lg: 12px;
-  --transition: all 0.3s ease;
+  --shadow: 0 2px 6px rgba(17, 24, 39, 0.08);
+  --shadow-lg: 0 14px 30px rgba(17, 24, 39, 0.12);
+  --radius: 10px;
+  --radius-lg: 16px;
+  --transition: all 0.2s ease;
 }
 
-/* Reset y estilos base */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+html,
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  min-height: 100%;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
   color: var(--dark);
-  line-height: 1.6;
-  background: var(--gray-lighter);
+  line-height: 1.5;
+  background: #f3f4f6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Estilos de botones globales */
 button {
   font-family: inherit;
   font-size: 0.95rem;
-  font-weight: 500;
-  padding: 0.65rem 1.5rem;
-  border: none;
+  font-weight: 600;
+  padding: 0.7rem 1.25rem;
+  border: 1px solid transparent;
   border-radius: var(--radius);
-  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  background: var(--primary);
   color: var(--white);
   cursor: pointer;
   transition: var(--transition);
-  box-shadow: var(--shadow);
-  outline: none;
 }
 
 button:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lg);
-}
-
-button:active {
-  transform: translateY(0);
+  background: var(--primary-dark);
 }
 
 button:disabled {
-  opacity: 0.6;
+  opacity: 0.65;
   cursor: not-allowed;
-  transform: none;
 }
 
-/* Estilos de inputs globales */
 input,
-textarea {
+textarea,
+select {
   font-family: inherit;
   font-size: 0.95rem;
-  padding: 0.75rem 1rem;
-  border: 2px solid var(--gray-light);
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--gray-light);
   border-radius: var(--radius);
   background: var(--white);
   color: var(--dark);
   transition: var(--transition);
   outline: none;
-  width: 100%;
 }
 
 input:focus,
-textarea:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+textarea:focus,
+select:focus {
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
 }
 
 textarea {
@@ -94,47 +88,24 @@ textarea {
   min-height: 120px;
 }
 
-/* Enlaces */
 a {
   color: var(--primary);
   text-decoration: none;
-  transition: var(--transition);
 }
 
 a:hover {
   color: var(--primary-dark);
 }
 
-/* Scrollbar personalizada */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+.card {
+  background: var(--white);
+  border: 1px solid #e5e7eb;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
 }
 
-::-webkit-scrollbar-track {
-  background: var(--gray-lighter);
+.section-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--dark);
 }
-
-::-webkit-scrollbar-thumb {
-  background: var(--gray);
-  border-radius: 5px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--gray-light);
-}
-
-/* Utilidades */
-.text-center {
-  text-align: center;
-}
-
-.mt-1 { margin-top: 0.5rem; }
-.mt-2 { margin-top: 1rem; }
-.mt-3 { margin-top: 1.5rem; }
-.mt-4 { margin-top: 2rem; }
-
-.mb-1 { margin-bottom: 0.5rem; }
-.mb-2 { margin-bottom: 1rem; }
-.mb-3 { margin-bottom: 1.5rem; }
-.mb-4 { margin-bottom: 2rem; }

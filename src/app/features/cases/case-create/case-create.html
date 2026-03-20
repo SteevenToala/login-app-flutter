@@ -1,17 +1,22 @@
-<h2>Nuevo Caso</h2>
+<section class="case-create card">
+	<h2 class="section-title">Nuevo Caso</h2>
+	<p class="subtitle">Registra la información principal de la queja o reclamo.</p>
 
-<label>Título</label>
+	<div class="field">
+		<label for="title">Título</label>
+		<input id="title" [(ngModel)]="title" placeholder="Ej. Demora en entrega del vehículo" />
+	</div>
 
-<input
-[(ngModel)]="title"
-/>
+	<div class="field">
+		<label for="description">Descripción</label>
+		<textarea
+			id="description"
+			[(ngModel)]="description"
+			placeholder="Describe el inconveniente reportado por el cliente"
+		></textarea>
+	</div>
 
-<label>Descripción</label>
-
-<textarea
-[(ngModel)]="description"
-></textarea>
-
-<button (click)="save()">
-Guardar
-</button>
+	<div class="actions">
+		<button (click)="save()">Guardar caso</button>
+	</div>
+</section>

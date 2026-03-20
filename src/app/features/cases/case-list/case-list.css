@@ -1,190 +1,76 @@
-h2 {
-  color: var(--dark);
-  font-size: 2rem;
-  font-weight: 700;
-  margin-bottom: 2rem;
-  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.case-list {
+  display: grid;
+  gap: 16px;
 }
 
-a[routerLink] {
-  display: inline-flex;
+.page-header {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  padding: 0.75rem 1.5rem;
-  margin-bottom: 2rem;
-  background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+  gap: 12px;
+}
+
+.btn-new {
+  background: var(--primary);
   color: var(--white);
-  text-decoration: none;
-  border-radius: var(--radius);
+  padding: 0.55rem 0.95rem;
+  border-radius: 10px;
   font-weight: 600;
+}
+
+.btn-new:hover {
+  color: var(--white);
+  background: var(--primary-dark);
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 12px;
+}
+
+.filters input,
+.filters select {
+  padding: 10px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.panel {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 16px;
   box-shadow: var(--shadow);
-  transition: var(--transition);
+  overflow-x: auto;
 }
 
-a[routerLink]:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lg);
-  background: linear-gradient(135deg, #059669 0%, #047857 100%);
-}
-
-table {
+.table {
   width: 100%;
-  background: var(--white);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-lg);
   border-collapse: collapse;
 }
 
-thead {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-  color: var(--white);
-}
-
-thead th {
-  padding: 1.25rem 1.5rem;
+.table th,
+.table td {
   text-align: left;
-  font-weight: 600;
-  font-size: 0.95rem;
+  padding: 12px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.table th {
+  color: var(--dark-soft);
+  font-size: 0.83rem;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.04em;
 }
 
-tbody tr {
-  border-bottom: 1px solid var(--gray-light);
-  transition: var(--transition);
-}
-
-tbody tr:hover {
-  background: var(--gray-lighter);
-  transform: scale(1.01);
-}
-
-tbody tr:last-child {
-  border-bottom: none;
-}
-
-tbody td {
-  padding: 1.25rem 1.5rem;
-  color: var(--dark);
-  font-size: 0.95rem;
-}
-
-tbody td:first-child {
-  font-weight: 600;
-  color: var(--primary);
-}
-
-/* Estados visuales para la columna de estado */
-tbody td:last-child {
+.link-detail {
   font-weight: 600;
 }
 
-tbody tr:nth-child(odd) {
-  background: rgba(99, 102, 241, 0.02);
-}
-
-/* Animación de entrada */
-tbody tr {
-  animation: slideIn 0.3s ease;
-  animation-fill-mode: both;
-}
-
-tbody tr:nth-child(1) { animation-delay: 0.05s; }
-tbody tr:nth-child(2) { animation-delay: 0.1s; }
-tbody tr:nth-child(3) { animation-delay: 0.15s; }
-tbody tr:nth-child(4) { animation-delay: 0.2s; }
-tbody tr:nth-child(5) { animation-delay: 0.25s; }
-
-@keyframes slideIn {
-  from {
-    opacity: 0;
-    transform: translateX(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  h2 {
-    font-size: 1.5rem;
-    margin-bottom: 1.5rem;
-  }
-
-  table {
-    display: block;
-    overflow-x: auto;
-    white-space: nowrap;
-  }
-
-  thead th,
-  tbody td {
-    padding: 1rem;
-    font-size: 0.9rem;
-  }
-
-  a[routerLink] {
-    width: 100%;
-    justify-content: center;
-    margin-bottom: 1.5rem;
-  }
-}
-
-@media (max-width: 480px) {
-  /* Diseño de tarjetas para móviles */
-  table,
-  thead,
-  tbody,
-  th,
-  td,
-  tr {
-    display: block;
-  }
-
-  thead {
-    position: absolute;
-    top: -9999px;
-    left: -9999px;
-  }
-
-  tbody tr {
-    margin-bottom: 1rem;
-    border: none;
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 1rem;
-  }
-
-  tbody tr:hover {
-    transform: none;
-  }
-
-  tbody td {
-    border: none;
-    position: relative;
-    padding-left: 40%;
-    text-align: right;
-  }
-
-  tbody td::before {
-    content: attr(data-label);
-    position: absolute;
-    left: 1rem;
-    font-weight: 600;
-    color: var(--primary);
-    text-align: left;
-  }
-
-  tbody td:first-child {
-    border-radius: var(--radius) var(--radius) 0 0;
-  }
-
-  tbody td:last-child {
-    border-radius: 0 0 var(--radius) var(--radius);
+@media (max-width: 900px) {
+  .filters {
+    grid-template-columns: 1fr;
   }
 }

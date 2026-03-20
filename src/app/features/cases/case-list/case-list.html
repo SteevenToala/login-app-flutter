@@ -1,35 +1,76 @@
-<h2>Quejas y Reclamos</h2>
+<section class="case-list">
+  <div class="page-header">
+    <h2 class="section-title">Quejas y Reclamos</h2>
+    <a class="btn-new" routerLink="/cases/create">Nuevo Caso</a>
+  </div>
+  <div class="filters">
+    <input 
+      type="text"
+      placeholder="Buscar por número, título, descripción o cliente"
+      [ngModel]="search()"
+      (ngModelChange)="search.set($event)"
+    />
+    <select 
+      [ngModel]="statusFilter()"
+      (ngModelChange)="statusFilter.set($event)"
+      >
+      <option value="">Todos los estados</option>
+      <option value="1">Registrado</option>
+      <option value="2">Asignado</option>
+      <option value="3">En proceso</option>
+      <option value="4">Pendiente cliente</option>
+      <option value="5">Resuelto</option>
+      <option value="6">Cerrado</option>
+    </select>
 
-<a routerLink="/cases/create">
-  Nuevo caso
-</a>
+    <select 
+      [ngModel]="priorityFilter()"
+      (ngModelChange)="priorityFilter.set($event)"
+      >
+      <option value="">Todas las prioridades</option>
+      <option value="1">Baja</option>
+      <option value="2">Media</option>
+      <option value="3">Alta</option>
+      <option value="4">Urgente</option>
+    </select>    
+  </div>
+  <div class="panel">
+    <table class="table">
 
-<table>
+      <thead>
+        <tr>
+          <th>Número</th>
+          <th>Título</th>
+          <th>Cliente</th>
+          <th>Prioridad</th>
+          <th>Estado</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
 
-  <thead>
-    <tr>
-      <th>Número</th>
-      <th>Título</th>
-      <th>Cliente</th>
-      <th>Estado</th>
-    </tr>
-  </thead>
+      <tbody>
 
-  <tbody>
+        @for (c of filteredCases(); track c.id){
+          
+          <tr>
 
-    @for (c of cases(); track c.id){
+            <td>{{c.caseNumber}}</td>
+            <td>{{c.title}}</td>
+            <td>{{getClientName(c.clientId)}}</td>
+            <td>{{getPriorityName(c.priorityId)}}</td>
+            <td>{{getStatusName(c.statusId)}}</td>
+            <td><a class="link-detail" [routerLink]="['/cases', c.id]">Ver detalle</a></td>
 
-      <tr>
+          </tr>
 
-        <td>{{c.caseNumber}}</td>
-        <td>{{c.title}}</td>
-        <td>{{c.clientId}}</td>
-        <td>{{c.statusId}}</td>
+        }
 
-      </tr>
+      </tbody>
 
-    }
+    </table>
+  </div>
+</section>
 
-  </tbody>
 
-</table>
+
+

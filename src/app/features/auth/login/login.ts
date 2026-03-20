@@ -13,6 +13,7 @@ export class Login {
  username = '';
   password = '';
   error = '';
+  showPassword = false;
 
   constructor(
     private auth: AuthService,
@@ -29,6 +30,10 @@ export class Login {
       this.error = 'Credenciales incorrectas';
     }
 
+  }
+
+  togglePasswordVisibility(){
+    this.showPassword = !this.showPassword;
   }
 
 }
