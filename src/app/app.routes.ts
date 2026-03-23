@@ -6,12 +6,12 @@ import { MainLayout } from './layout/main-layout/main-layout';
 import { authGuard } from './core/guards/auth.guard';
 import { Dashboard } from './features/dashboard/dashboard/dashboard';
 import { CaseDetail } from './features/cases/case-detail/case-detail';
+import { CaseForm } from './features/cases/case-form/case-form';
 import { ClientList } from './features/clients/client-list/client-list';
-import { VehicleList } from './features/vehicles/vehicle-list/vehicle-list';
 import { ClientCreate } from './features/clients/client-create/client-create';
-import { ClientDetail } from './features/clients/client-detail/client-detail';
+import { VehicleList } from './features/vehicles/vehicle-list/vehicle-list';
 import { VehicleCreate } from './features/vehicles/vehicle-create/vehicle-create';
-import { VehicleDetail } from './features/vehicles/vehicle-detail/vehicle-detail';
+import { ReportList } from './features/reports/report-list/report-list';
 
 export const routes: Routes = [
     {
@@ -39,11 +39,15 @@ export const routes: Routes = [
             },
             {
                 path:'cases/create',
-                component: CaseCreate
+                component: CaseForm
             },
             {
                 path:'cases/:id',
                 component:CaseDetail
+            },
+            {
+                path:'cases/:id/edit',
+                component:CaseForm
             },
             {
                 path:'clients',
@@ -54,9 +58,9 @@ export const routes: Routes = [
                 component: ClientCreate
             },
             {
-                path:'clients/:id',
-                component: ClientDetail
-            },
+                path:'clients/:id/edit',
+                component:ClientCreate
+            },   
             {
                 path:'vehicles',
                 component: VehicleList
@@ -66,9 +70,13 @@ export const routes: Routes = [
                 component: VehicleCreate
             },
             {
-                path:'vehicles/:id',
-                component: VehicleDetail
-            }
+                path:'vehicles/:id/edit',
+                component:VehicleCreate
+            }, 
+            {
+                path:'reports',
+                component: ReportList
+            }                       
         ]
     },
 

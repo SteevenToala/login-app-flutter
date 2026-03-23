@@ -4,6 +4,7 @@ import { CLIENTS } from '../data/clients.data';
 import { VEHICLES } from '../data/vehicles.data';
 import { CASES } from '../data/cases.data';
 import { CASE_TRACKING } from '../data/case-tracking.data';
+import { AUDIT_LOGS } from '../data/audit-log.data';
 
 @Injectable({
   providedIn: 'root'
@@ -14,6 +15,7 @@ export class MockDbService {
   vehicles = signal([...VEHICLES]);
   cases = signal([...CASES]);
   caseTracking = signal([...CASE_TRACKING]);
+  auditLogs = signal([...AUDIT_LOGS]);
 
   getCaseById(id: number) {
     return this.cases().find(c => c.id === id);
@@ -25,5 +27,9 @@ export class MockDbService {
 
   getVehicleById(id: number) {
     return this.vehicles().find(v => v.id === id);
+  }
+
+  getAuditLogById(id: number) {
+    return this.auditLogs().find(a => a.id === id);
   }
 }

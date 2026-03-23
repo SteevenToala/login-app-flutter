@@ -1,6 +1,12 @@
-import { Component, inject, computed } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
+
+interface MenuItem {
+  label: string;
+  route: string;
+  roles: string[];
+}
 
 @Component({
   selector: 'app-sidebar',
@@ -9,60 +15,39 @@ import { AuthService } from '../../core/services/auth.service';
   styleUrl: './sidebar.css',
 })
 export class Sidebar {
-  private auth=inject(AuthService);
-  menu = [
+  private auth = inject(AuthService)
+
+  menu:MenuItem[] = [
     {
       label: 'Dashboard',
-      hint: 'Resumen ejecutivo',
       route: '/dashboard',
-      roles: ['ADMIN','SUPERVISOR','ASESOR','RECEPCION','GERENTE']
-    },
-    {
-      label: 'Clientes',
-      hint: 'Listado de clientes',
-      route: '/clients',
-      roles: ['ADMIN','SUPERVISOR','ASESOR','RECEPCION']
-    },
-    {
-      label: 'Nuevo Cliente',
-      hint: 'Registrar cliente',
-      route: '/clients/create',
-      roles: ['ADMIN','SUPERVISOR','ASESOR','RECEPCION']
-    },
-    {
-      label: 'Vehículos',
-      hint: 'Listado de vehículos',
-      route: '/vehicles',
-      roles: ['ADMIN','SUPERVISOR','ASESOR','RECEPCION']
-    },
-    {
-      label: 'Nuevo Vehículo',
-      hint: 'Registrar vehículo',
-      route: '/vehicles/create',
-      roles: ['ADMIN','SUPERVISOR','ASESOR','RECEPCION']
+      roles: ['ADMIN','SUPERVISOR','ASESOR','RECEPCION','GERENCIA']
     },
     {
       label: 'Quejas y Reclamos',
-      hint: 'Listado general',
       route: '/cases',
-      roles: ['ADMIN','SUPERVISOR','ASESOR','RECEPCION']
+      roles: ['SUPERVISOR','ADMIN','ASESOR','RECEPCION']
     },
     {
-      label: 'Nuevo Caso',
-      hint: 'Registrar caso',
-      route: '/cases/create',
-      roles: ['ADMIN','SUPERVISOR','RECEPCION']
+      label: 'Clientes',
+      route: '/clients',
+      roles: ['ADMIN','RECEPCION']
     },
+    {
+      label: 'Vehículos',
+      route: '/vehicles',
+      roles: ['ADMIN','RECEPCION']
+    },    
     {
       label: 'Reportes',
-      hint: 'Visualizar reportes',
       route: '/reports',
-      roles: ['ADMIN','SUPERVISOR','GERENTE']
-    }
+      roles: ['SUPERVISOR','ADMIN','GERENCIA']
+    }    
   ];
 
-  readonly visibleMenu = computed(() => {
-    const role = this.auth.userRole();
-    return this.menu.filter(item => role && item.roles.includes(role));
-  });
+  visibleMenu = computed(() => 
+    this.menu.filter(item => this.auth.hasRole(item.roles))
+  )
+
+  currentUser = this.auth.user
 }

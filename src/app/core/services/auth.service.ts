@@ -104,4 +104,9 @@ export class AuthService {
     }
   }
 
+  hasRole(roles: string[]): boolean {
+    const role = this.userRole();
+    return role !== null && roles.includes(role);
+  }
+
 }

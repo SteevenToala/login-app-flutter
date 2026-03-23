@@ -1,26 +1,21 @@
 <aside class="sidebar">
-
-  <div class="logo-wrap">
+  <div class="brand">
     <h2 class="logo">Concesionario</h2>
-    <p class="logo-subtitle">Gestión integral de casos</p>
+    <small>Sistema QR</small>
+  </div>
+  <div class="user-box">
+    
+    <div class="user-info">
+      <span class="user-name"></span>
+      <small class="user-role">{{ currentUser()?.role }}</small>
+    </div>
   </div>
 
-  <nav>
-
-    @for (item of menu; track item.route) {
-
-      <a
-        [routerLink]="item.route"
-        routerLinkActive="active"
-        [routerLinkActiveOptions]="{ exact: true }"
-        class="menu-item"
-      >
-        <span class="menu-label">{{item.label}}</span>
-        <small class="menu-hint">{{item.hint}}</small>
+  <nav  class="menu">
+    @for (item of visibleMenu(); track item.route) {
+      <a [routerLink]="item.route" routerLinkActive="active">
+        <span class="label">{{ item.label }}</span>
       </a>
-
     }
-
   </nav>
-
 </aside>
