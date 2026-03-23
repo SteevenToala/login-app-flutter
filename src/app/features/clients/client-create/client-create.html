@@ -1,0 +1,51 @@
+<section class="client-create card">
+  <h2 class="section-title">Nuevo Cliente</h2>
+  <p class="subtitle">Registra la información principal del cliente.</p>
+
+  <div class="field">
+    <label for="identificationType">Tipo de identificación</label>
+    <select id="identificationType" [(ngModel)]="identificationType">
+      <option value="CEDULA">Cédula</option>
+      <option value="RUC">RUC</option>
+      <option value="PASAPORTE">Pasaporte</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="identification">Identificación</label>
+    <input id="identification" [(ngModel)]="identification" placeholder="Ej. 1801234567" />
+  </div>
+
+  <div class="field-grid">
+    <div class="field">
+      <label for="firstName">Nombres</label>
+      <input id="firstName" [(ngModel)]="firstName" placeholder="Ej. Luis" />
+    </div>
+
+    <div class="field">
+      <label for="lastName">Apellidos</label>
+      <input id="lastName" [(ngModel)]="lastName" placeholder="Ej. Paredes" />
+    </div>
+  </div>
+
+  <div class="field-grid">
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" [(ngModel)]="email" placeholder="mail@dominio.com" />
+    </div>
+
+    <div class="field">
+      <label for="phone">Teléfono</label>
+      <input id="phone" [(ngModel)]="phone" placeholder="032345678" />
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="city">Ciudad</label>
+    <input id="city" [(ngModel)]="city" placeholder="Ej. Quito" />
+  </div>
+
+  <div class="actions">
+    <button (click)="save()">Guardar cliente</button>
+  </div>
+</section>

@@ -1,0 +1,26 @@
+@if (client(); as item) {
+  <section class="client-detail">
+    <div class="panel head">
+      <h2 class="section-title">{{ item.fullName }}</h2>
+      <p>{{ item.identificationType }} - {{ item.identification }}</p>
+    </div>
+
+    <div class="detail-grid">
+      <div class="panel">
+        <h3>Contacto</h3>
+        <p><strong>Email:</strong> {{ item.email }}</p>
+        <p><strong>Teléfono:</strong> {{ item.phone }}</p>
+        <p><strong>Ciudad:</strong> {{ item.city || 'No registrada' }}</p>
+      </div>
+
+      <div class="panel">
+        <h3>Vehículos asociados</h3>
+        @for (vehicle of vehicles(); track vehicle.id) {
+          <p>{{ vehicle.plate }} - {{ vehicle.brand }} {{ vehicle.model }}</p>
+        }
+      </div>
+    </div>
+
+    <a class="back-link" routerLink="/clients">Volver al listado</a>
+  </section>
+}

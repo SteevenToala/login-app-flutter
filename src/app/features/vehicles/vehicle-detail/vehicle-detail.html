@@ -1,0 +1,27 @@
+@if (vehicle(); as item) {
+  <section class="vehicle-detail">
+    <div class="panel head">
+      <h2 class="section-title">{{ item.plate }} - {{ item.brand }} {{ item.model }}</h2>
+      <p>Información general del vehículo.</p>
+    </div>
+
+    <div class="detail-grid">
+      <div class="panel">
+        <h3>Datos del vehículo</h3>
+        <p><strong>Marca:</strong> {{ item.brand }}</p>
+        <p><strong>Modelo:</strong> {{ item.model }}</p>
+        <p><strong>Año:</strong> {{ item.year }}</p>
+        <p><strong>Kilometraje:</strong> {{ item.mileage ?? 0 }} km</p>
+      </div>
+
+      <div class="panel">
+        <h3>Cliente asociado</h3>
+        <p><strong>Cliente:</strong> {{ client()?.fullName }}</p>
+        <p><strong>Email:</strong> {{ client()?.email }}</p>
+        <p><strong>Teléfono:</strong> {{ client()?.phone }}</p>
+      </div>
+    </div>
+
+    <a class="back-link" routerLink="/vehicles">Volver al listado</a>
+  </section>
+}

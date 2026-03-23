@@ -1,0 +1,50 @@
+<section class="client-list">
+	<div class="page-header">
+		<h2>Clientes</h2>
+		<a class="btn-primary" routerLink="/clients/create">Nuevo Cliente</a>
+	</div>
+
+	<div class="filters">
+		<input
+			type="text"
+			placeholder="Buscar por nombre, identificación, email o teléfono"
+			[ngModel]="search()"
+			(ngModelChange)="search.set($event)"
+		/>
+	</div>
+
+	<div class="panel">
+		<table class="table">
+			<thead>
+				<tr>
+					<th>Cliente</th>
+					<th>Identificación</th>
+					<th>Contacto</th>
+					<th>Ciudad</th>
+					<th>Acción</th>
+				</tr>
+			</thead>
+			<tbody>
+				@for (c of filteredClients(); track c.id) {
+					<tr>
+						<td>{{ c.fullName }}</td>
+						<td>
+							<app-badge [variant]="idTypeVariant(c.identificationType)">
+								{{ idTypeLabel(c.identificationType) }}
+							</app-badge>
+							<div class="subtext">{{ c.identification }}</div>
+						</td>
+						<td>
+							<div>{{ c.email }}</div>
+							<div class="subtext">{{ c.phone }}</div>
+						</td>
+						<td>{{ c.city || 'Sin ciudad' }}</td>
+						<td>
+							<a [routerLink]="['/clients', c.id]">Ver Detalle</a>
+						</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+	</div>
+</section>

@@ -1,0 +1,48 @@
+<section class="vehicle-list">
+	<div class="page-header">
+		<h2>Vehículos</h2>
+		<a class="btn-primary" routerLink="/vehicles/create">Nuevo Vehículo</a>
+	</div>
+
+	<div class="filters">
+		<input
+			type="text"
+			placeholder="Buscar por placa, marca, modelo o cliente"
+			[ngModel]="search()"
+			(ngModelChange)="search.set($event)"
+		/>
+	</div>
+
+	<div class="panel">
+		<table class="table">
+			<thead>
+				<tr>
+					<th>Placa</th>
+					<th>Vehículo</th>
+					<th>Año</th>
+					<th>Cliente</th>
+					<th>Kilometraje</th>
+					<th>Acción</th>
+				</tr>
+			</thead>
+			<tbody>
+				@for (v of filteredVehicles(); track v.id) {
+					<tr>
+						<td>{{ v.plate }}</td>
+						<td>{{ v.brand }} {{ v.model }}</td>
+						<td>
+							<app-badge [variant]="yearVariant(v.year)">
+								{{ v.year }}
+							</app-badge>
+						</td>
+						<td>{{ clientName(v.clientId) }}</td>
+						<td>{{ v.mileage ?? 0 }} km</td>
+						<td>
+							<a [routerLink]="['/vehicles', v.id]">Ver Detalle</a>
+						</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+	</div>
+</section>

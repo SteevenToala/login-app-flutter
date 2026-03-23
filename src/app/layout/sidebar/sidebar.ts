@@ -18,6 +18,30 @@ export class Sidebar {
       roles: ['ADMIN','SUPERVISOR','ASESOR','RECEPCION','GERENTE']
     },
     {
+      label: 'Clientes',
+      hint: 'Listado de clientes',
+      route: '/clients',
+      roles: ['ADMIN','SUPERVISOR','ASESOR','RECEPCION']
+    },
+    {
+      label: 'Nuevo Cliente',
+      hint: 'Registrar cliente',
+      route: '/clients/create',
+      roles: ['ADMIN','SUPERVISOR','ASESOR','RECEPCION']
+    },
+    {
+      label: 'Vehículos',
+      hint: 'Listado de vehículos',
+      route: '/vehicles',
+      roles: ['ADMIN','SUPERVISOR','ASESOR','RECEPCION']
+    },
+    {
+      label: 'Nuevo Vehículo',
+      hint: 'Registrar vehículo',
+      route: '/vehicles/create',
+      roles: ['ADMIN','SUPERVISOR','ASESOR','RECEPCION']
+    },
+    {
       label: 'Quejas y Reclamos',
       hint: 'Listado general',
       route: '/cases',

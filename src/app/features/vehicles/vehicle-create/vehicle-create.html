@@ -1,0 +1,49 @@
+<section class="vehicle-create card">
+  <h2 class="section-title">Nuevo Vehículo</h2>
+  <p class="subtitle">Registra la información principal del vehículo.</p>
+
+  <div class="field-grid">
+    <div class="field">
+      <label for="plate">Placa</label>
+      <input id="plate" [(ngModel)]="plate" placeholder="Ej. ABC-1234" />
+    </div>
+
+    <div class="field">
+      <label for="year">Año</label>
+      <input id="year" type="number" [(ngModel)]="year" />
+    </div>
+  </div>
+
+  <div class="field-grid">
+    <div class="field">
+      <label for="brand">Marca</label>
+      <input id="brand" [(ngModel)]="brand" placeholder="Ej. Kia" />
+    </div>
+
+    <div class="field">
+      <label for="model">Modelo</label>
+      <input id="model" [(ngModel)]="model" placeholder="Ej. Sportage" />
+    </div>
+  </div>
+
+  <div class="field-grid">
+    <div class="field">
+      <label for="mileage">Kilometraje</label>
+      <input id="mileage" type="number" [(ngModel)]="mileage" />
+    </div>
+
+    <div class="field">
+      <label for="clientId">Cliente</label>
+      <select id="clientId" [(ngModel)]="clientId">
+        <option [ngValue]="null">Seleccione un cliente</option>
+        @for (client of clients(); track client.id) {
+          <option [ngValue]="client.id">{{ client.fullName }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button (click)="save()">Guardar vehículo</button>
+  </div>
+</section>
