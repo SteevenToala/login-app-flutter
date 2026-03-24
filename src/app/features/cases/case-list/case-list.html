@@ -35,42 +35,12 @@
     </select>    
   </div>
   <div class="panel">
-    <table class="table">
-      <thead>
-        <tr>
-          <th>Número</th>
-          <th>Título</th>
-          <th>Cliente</th>
-          <th>Prioridad</th>
-          <th>Estado</th>
-          <th>Acción</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (c of filteredCases(); track c.id){
-          <tr>
-            <td>{{c.caseNumber}}</td>
-            <td>{{c.title}}</td>
-            <td>{{getClientName(c.clientId)}}</td>
-            <td>
-              <span [class]="priorityClass(c.priorityId)">
-                {{priorityLabel(c.priorityId)}}
-              </span>
-            </td>
-            <td>
-              <app-badge [variant]="statusVariant(c.statusId)">
-                {{ statusLabel(c.statusId) }}
-              </app-badge>
-            </td>
-            <td>
-              <a [routerLink]="['/cases',c.id]">Ver Detalle</a>
-              |
-              <a [routerLink]="['/cases',c.id,'edit']">Editar</a>
-            </td>
-          </tr>
-        }
-      </tbody>
-    </table>
+    <app-table
+      [columns]="columns"
+      [data]="filteredCases()"
+      [trackBy]="trackByCase"
+      emptyText="No hay casos"
+    ></app-table>
   </div>
 </section>
 

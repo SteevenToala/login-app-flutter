@@ -3,21 +3,20 @@ import { MockDbService } from '../../../core/services/mock-db.service';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { CASE_STATUSES, PRIORITIES } from '../../../core/data/catalogs.data';
-import { getPriorityClass, getPriorityLabel, getStatusLabel, getStatusVariant } from '../utils/case-ui.utils';
-import { Badge } from '../../../shared/ui/badge/badge';
+import { getPriorityLabel, getStatusLabel } from '../utils/case-ui.utils';
+import { Table, TableColumn } from '../../../shared/ui/table/table';
+import { ComplaintCase } from '../../../core/interfaces/case.interface';
 
 @Component({
   selector: 'app-case-list',
-  imports: [RouterLink, FormsModule, Badge],
+  imports: [RouterLink, FormsModule, Table],
   templateUrl: './case-list.html',
   styleUrl: './case-list.css',
 })
 export class CaseList {
   db = inject(MockDbService);
   statusLabel = getStatusLabel;
-  statusVariant = getStatusVariant;
   priorityLabel = getPriorityLabel;
-  priorityClass = getPriorityClass;
 
 
   cases = this.db.cases;
@@ -60,4 +59,21 @@ export class CaseList {
   getPriorityName(priorityId: number): string {
     return this.priorityCatalog.find(item => item.id === priorityId)?.name || 'No definida';
   }
+
+  readonly columns: TableColumn<ComplaintCase>[] = [
+    { header: 'Número', key: 'caseNumber' },
+    { header: 'Título', key: 'title' },
+    { header: 'Cliente', value: (item) => this.getClientName(item.clientId) },
+    { header: 'Prioridad', value: (item) => this.priorityLabel(item.priorityId) },
+    { header: 'Estado', value: (item) => this.statusLabel(item.statusId) },
+    {
+      header: 'Acción',
+      actions: [
+        { label: 'Ver Detalle', route: (item) => ['/cases', item.id] },
+        { label: 'Editar', route: (item) => ['/cases', item.id, 'edit'] },
+      ],
+    },
+  ];
+
+  readonly trackByCase = (item: ComplaintCase) => item.id;
 }

@@ -1,1 +1,42 @@
-<p>table works!</p>
+<div class="table-wrapper">
+	<table class="table">
+		<thead>
+			<tr>
+				@for (column of columns(); track column.header) {
+					<th>{{ column.header }}</th>
+				}
+			</tr>
+		</thead>
+
+		<tbody>
+			@if (data().length === 0) {
+				<tr>
+					<td class="empty" [attr.colspan]="columns().length">
+						{{ emptyText() }}
+					</td>
+				</tr>
+			} @else {
+				@for (row of data(); track rowTrack(row, $index)) {
+					<tr>
+						@for (column of columns(); track column.header) {
+							<td>
+								@if (column.actions?.length) {
+									<div class="actions">
+										@for (action of column.actions; track action.label) {
+											<a [routerLink]="action.route(row)">{{ action.label }}</a>
+											@if (!$last) {
+												<span class="sep">|</span>
+											}
+										}
+									</div>
+								} @else {
+									{{ cellText(row, column) }}
+								}
+							</td>
+						}
+					</tr>
+				}
+			}
+		</tbody>
+	</table>
+</div>

@@ -1,12 +1,13 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MockDbService } from '../../../core/services/mock-db.service';
-import { Badge } from '../../../shared/ui/badge/badge';
 import { RouterLink } from '@angular/router';
+import { Table, TableColumn } from '../../../shared/ui/table/table';
+import { Vehicle } from '../../../core/interfaces/vehicle.interface';
 
 @Component({
   selector: 'app-vehicle-list',
-  imports: [FormsModule, Badge, RouterLink],
+  imports: [FormsModule, RouterLink, Table],
   templateUrl: './vehicle-list.html',
   styleUrl: './vehicle-list.css',
 })
@@ -35,12 +36,22 @@ export class VehicleList {
     return this.clients().find(c => c.id === clientId)?.fullName || 'Sin cliente';
   }
 
-  yearVariant(year: number): 'default' | 'info' | 'warning' | 'success' | 'danger' {
-    const currentYear = new Date().getFullYear();
+  readonly columns: TableColumn<Vehicle>[] = [
+    { header: 'Placa', key: 'plate' },
+    { header: 'Vehículo', value: (vehicle) => `${vehicle.brand} ${vehicle.model}` },
+    { header: 'Año', value: (vehicle) => vehicle.year },
+    { header: 'Cliente', value: (vehicle) => this.clientName(vehicle.clientId) },
+    { header: 'Kilometraje', value: (vehicle) => `${vehicle.mileage ?? 0} km` },
+    {
+      header: 'Acción',
+      actions: [
+        {
+          label: 'Ver Detalle',
+          route: (vehicle) => ['/vehicles', vehicle.id],
+        },
+      ],
+    },
+  ];
 
-    if (year >= currentYear - 2) return 'success';
-    if (year >= currentYear - 5) return 'info';
-    if (year >= currentYear - 10) return 'warning';
-    return 'danger';
-  }
+  readonly trackByVehicle = (vehicle: Vehicle) => vehicle.id;
 }

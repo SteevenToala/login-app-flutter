@@ -1,12 +1,13 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MockDbService } from '../../../core/services/mock-db.service';
-import { Badge } from '../../../shared/ui/badge/badge';
 import { RouterLink } from '@angular/router';
+import { Table, TableColumn } from '../../../shared/ui/table/table';
+import { Client } from '../../../core/interfaces/client.interface';
 
 @Component({
   selector: 'app-client-list',
-  imports: [FormsModule, Badge, RouterLink],
+  imports: [FormsModule, RouterLink, Table],
   templateUrl: './client-list.html',
   styleUrl: './client-list.css',
 })
@@ -29,21 +30,30 @@ export class ClientList {
     });
   });
 
-  idTypeLabel(idType: string): string {
-    switch (idType) {
-      case 'CEDULA': return 'Cédula';
-      case 'RUC': return 'RUC';
-      case 'PASAPORTE': return 'Pasaporte';
-      default: return 'No definido';
-    }
-  }
+  readonly columns: TableColumn<Client>[] = [
+    { header: 'Cliente', key: 'fullName' },
+    {
+      header: 'Identificación',
+      value: (client) => `${client.identificationType} - ${client.identification}`,
+    },
+    {
+      header: 'Contacto',
+      value: (client) => `${client.email} / ${client.phone}`,
+    },
+    {
+      header: 'Ciudad',
+      value: (client) => client.city || 'Sin ciudad',
+    },
+    {
+      header: 'Acción',
+      actions: [
+        {
+          label: 'Ver Detalle',
+          route: (client) => ['/clients', client.id],
+        },
+      ],
+    },
+  ];
 
-  idTypeVariant(idType: string): 'default' | 'info' | 'warning' | 'success' | 'danger' {
-    switch (idType) {
-      case 'CEDULA': return 'info';
-      case 'RUC': return 'warning';
-      case 'PASAPORTE': return 'success';
-      default: return 'default';
-    }
-  }
+  readonly trackByClient = (client: Client) => client.id;
 }

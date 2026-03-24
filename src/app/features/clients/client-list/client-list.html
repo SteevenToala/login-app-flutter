@@ -14,37 +14,11 @@
 	</div>
 
 	<div class="panel">
-		<table class="table">
-			<thead>
-				<tr>
-					<th>Cliente</th>
-					<th>Identificación</th>
-					<th>Contacto</th>
-					<th>Ciudad</th>
-					<th>Acción</th>
-				</tr>
-			</thead>
-			<tbody>
-				@for (c of filteredClients(); track c.id) {
-					<tr>
-						<td>{{ c.fullName }}</td>
-						<td>
-							<app-badge [variant]="idTypeVariant(c.identificationType)">
-								{{ idTypeLabel(c.identificationType) }}
-							</app-badge>
-							<div class="subtext">{{ c.identification }}</div>
-						</td>
-						<td>
-							<div>{{ c.email }}</div>
-							<div class="subtext">{{ c.phone }}</div>
-						</td>
-						<td>{{ c.city || 'Sin ciudad' }}</td>
-						<td>
-							<a [routerLink]="['/clients', c.id]">Ver Detalle</a>
-						</td>
-					</tr>
-				}
-			</tbody>
-		</table>
+		<app-table
+			[columns]="columns"
+			[data]="filteredClients()"
+			[trackBy]="trackByClient"
+			emptyText="No hay clientes"
+		></app-table>
 	</div>
 </section>
